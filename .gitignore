@@ -1,0 +1,4 @@
+dist/
+
+# Nintendo DS
+.DS_Store

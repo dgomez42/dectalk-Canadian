@@ -1,0 +1,8 @@
+services:
+  dectalk:
+    build:
+      context: .
+      target: build
+    volumes:
+      - ./dist:/dist
+    command: ["cp", "-r", "/dectalk/dist/.", "/dist"]
