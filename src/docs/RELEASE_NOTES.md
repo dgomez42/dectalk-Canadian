@@ -14,3 +14,4 @@ Downloads:
 
 - `dectalk-windows.zip`: 32- and 64-bit `dectalk.dll` with `dtalk_us.dic` and the tools
 - `dectalk-linux-x86_64.tar.gz`: `say`, `libtts_us.so` and the dictionaries
+- `dectalk-macos-arm64.tar.gz`: `say`, the English library and the dictionaries (Apple Silicon)
