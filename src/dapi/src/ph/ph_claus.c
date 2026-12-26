@@ -741,6 +741,13 @@ static void send_pars (LPTTS_HANDLE_T phTTS)
 		pDph_t->delaypars[OUT_T0] = pDph_t->parstochip[OUT_T0];
 #ifdef DT499_SING
 		pDph_t->delaypars[20] = pDph_t->parstochip[20];	/* OUT_SF: pitch-period fraction (ph_sing_a440.h) */
+#ifdef RATESPLIT
+		/* speed split: sung frames are marked, so the vocal tract keeps their length at any speaking rate */
+		if (pDph_t->f0mode >= SINGING)
+			pDph_t->delaypars[20] |= 0x400;
+		else
+			pDph_t->delaypars[20] &= ~0x400;
+#endif
 #endif
 	
 		/* Panic halt. Kill off this clause. The SPC handler notes that
