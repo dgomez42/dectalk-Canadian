@@ -9,6 +9,9 @@ see `src/docs/CANADA.md`):
 - the nine voices as defined in the DECtalk user guide, DECtalk 4.0 intonation and timing
 - singing: every note exactly A = 440, smooth glides
 - phoneme input as in the DEC versions (no Fonix changes)
+- smooth head size: every voice keeps its own loudness from head size 65 to 145, without clipping
+- speed split: rates from 20 to 960 words a minute; fast speech keeps its pitch and formants, slow speech
+  glides instead of holding still, and slow rates no longer add pauses
 
 Downloads:
 
