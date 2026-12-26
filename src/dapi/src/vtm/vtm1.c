@@ -245,6 +245,9 @@ S16 CompGainIncrement = 5; // per-sample gain increase
  * sixteenths of a quarter sample; 0x100 = sung frame, 0x200 = slide the period through the frame */
 #define OUT_SF_WORD 20
 #endif
+#ifndef OUT_SF_WORD
+#define OUT_SF_WORD 20	/* speed split: word 20 marks sung frames (ph_claus.c) */
+#endif
 #ifdef DT499
 #define SAT16(x) ((S16)((x) > 32767 ? 32767 : ((x) < -32768 ? -32768 : (x))))
 #endif

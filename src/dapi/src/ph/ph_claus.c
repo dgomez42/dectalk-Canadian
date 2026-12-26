@@ -151,6 +151,7 @@
 /***************************************************************************/
 
 #include "ph_def.h"     // include ph_data.h
+#include "ratesplit.h"
 #include "dectalkf.h"
 
 
@@ -747,6 +748,11 @@ static void send_pars (LPTTS_HANDLE_T phTTS)
 			pDph_t->delaypars[20] |= 0x400;
 		else
 			pDph_t->delaypars[20] &= ~0x400;
+#endif
+#else
+#ifdef RATESPLIT
+		/* speed split: without the exact sung periods word 20 is otherwise unused; it only marks sung frames */
+		pDph_t->delaypars[20] = (pDph_t->f0mode >= SINGING) ? 0x400 : 0;
 #endif
 #endif
 	
